@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Upload Info | Quick Care</title>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <link rel="stylesheet" href="page2.css">
+    <style>
+        /* অ্যাডমিন ফর্মের জন্য স্পেশাল ডিজাইন */
+        body {
+            background-color: #f4f7f6;
+            padding-top: 100px;
+            /* Navbar এর জন্য গ্যাপ */
+        }
+
+        .form-wrapper {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-top: 6px solid #ff4d4d;
+        }
+
+        .form-container h2 {
+            margin-bottom: 20px;
+            color: #333;
+            text-align: center;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            margin-bottom: 20px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #ff4d4d;
+        }
+
+        .upload-btn {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .upload-btn:hover {
+            background: #2c3e50;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Quick<span>Care</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="page2.html">Symptoms</a></li>
+                <li><a href="admin.html">Upload</a></li>
+
+                <li id="authSection">
+                    <a href="login.html" id="loginBtn" class="login-link">Login</a>
+
+                    <div id="userProfile" style="display: none; align-items: center; gap: 10px;">
+                        <div class="user-circle" id="userInitial">U</div>
+                        <button onclick="logout()" class="logout-mini-btn">Logout</button>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="form-wrapper">
+        <div class="form-container">
+            <h2>Add New Health Info</h2>
+            <input type="text" id="diseaseName" placeholder="Disease Name (e.g. Fever)">
+            <textarea id="diseaseDetails" rows="8" placeholder="Enter Details in HTML Format..."></textarea>
+            <button id="submitBtn" class="upload-btn">Update Database</button>
+        </div>
+    </div>
+
+    <script>
+        // তোর Firebase Config
+        // admin.html এর স্ক্রিপ্ট সেকশনে এই সঠিক কনফিগটা দিবি
+        const firebaseConfig = {
+            apiKey: "AIzaSyCo9PzmkHnQzeY7oBX_Gn74hJ54n8xMcEI",
+            authDomain: "quickcare-db.firebaseapp.com",
+            databaseURL: "https://quickcare-db-default-rtdb.firebaseio.com",
+            projectId: "quickcare-db",
+            storageBucket: "quickcare-db.firebasestorage.app",
+            messagingSenderId: "161053299112",
+            appId: "1:161053299112:web:df26cb661727d7c4f28d9d"
+        };
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Submit Button Logic
+        document.getElementById('submitBtn').onclick = function () {
+            const name = document.getElementById('diseaseName').value.toLowerCase().trim();
+            const details = document.getElementById('diseaseDetails').value;
+
+            if (name && details) {
+                database.ref('healthData/' + name).set(details)
+                    .then(() => {
+                        alert("Data uploaded successfully! Go to Symptoms page to see.");
+                        document.getElementById('diseaseName').value = "";
+                        document.getElementById('diseaseDetails').value = "";
+                    })
+                    .catch(error => alert("Error: " + error.message));
+            } else {
+                alert("Please fill both fields!");
+            }
+        };
+    </script>
+</body>
+
+</html>

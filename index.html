@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quick Care - Home</title>
+  <link rel="stylesheet" href="page1.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">Quick<span>Care</span></div>
+      <ul class="nav-links">
+        <li><a href="page1.html">Home</a></li>
+        <li><a href="page2.html">Symptoms</a></li>
+        <li><a href="admin.html">Upload</a></li>
+
+        <li id="authSection">
+          <a href="login.html" id="loginBtn" class="login-link">Login</a>
+
+          <div id="userProfile" style="display: none; align-items: center; gap: 10px;">
+            <div class="user-circle" id="userInitial">U</div>
+            <button onclick="logout()" class="logout-mini-btn">Logout</button>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+  </header>
+
+  <main class="main-container">
+    <section class="hero-section">
+      <div class="text-bg">
+        <h1 class="slogan">
+          Take Precautions Quickly, <br /><span class="highlight">Save Your Life.</span>
+        </h1>
+        <p class="subtitle">
+          Stay with us to get proper first aid instructions for your emergency
+          needs.
+        </p>
+        <div class="cta-btns">
+          <a href="page2.html" class="btn-red">Viwe Symptoms</a>
+
+
+        </div>
+      </div>
+    </section>
+
+    <section class="founder-section">
+      <div class="founder-card">
+        <h2>Message from the Owner</h2>
+        <div class="divider"></div>
+        <p>
+          "Hi, I am the owner of this website. I am creating it to help those
+          suffering people who are unable to get proper medical treatment on
+          time."
+        </p>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>
+<!--<nav class="navbar">
+      <div class="logo">Quick<span>Care</span></div>
+      <ul class="nav-links">
+        <li><a href="page1.html">Home</a></li>
+        <li><a href="page2.html">Symptoms</a></li>
+        <li><a href="admin.html">Upload</a></li>
+        <li><a href="page4.html">About us</a></li>
+        <li id="loginLink"><a href="login.html" style="color: #ff4d4d; font-weight: bold;">Login</a></li>
+        <li id="userSection" style="display: none; border-left: 1px solid #ddd; padding-left: 15px;">
+          <span id="userEmail" style="color: #2c3e50; font-size: 14px; margin-right: 10px;"></span>
+          <button onclick="logout()"
+            style="background: #ff4d4d; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;">Logout</button>
+        </li>
+      </ul>
+    </nav>-->

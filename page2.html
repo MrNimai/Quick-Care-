@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Symptoms - Quick Care</title>
+  <link rel="stylesheet" href="page2.css" />
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+</head>
+
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">Quick<span>Care</span></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="page2.html">Symptoms</a></li>
+        <li><a href="admin.html">Upload</a></li>
+
+        <li id="authSection">
+          <a href="login.html" id="loginBtn" class="login-link">Login</a>
+
+          <div id="userProfile" style="display: none; align-items: center; gap: 10px;">
+            <div class="user-circle" id="userInitial">U</div>
+            <button onclick="logout()" class="logout-mini-btn">Logout</button>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="symptoms-container">
+    <h1 class="page-title">Common Health Symptoms</h1>
+
+    <div class="search-container">
+      <div class="search-box">
+        <input type="text" id="searchBar" placeholder="Search symptoms" autocomplete="off" />
+        <button id="searchBtn">Search</button>
+      </div>
+      <div id="suggestionBox" class="suggestion-box"></div>
+
+      <div id="directAnswerBox" class="direct-answer" style="display: none;">
+        <span class="close-btn" onclick="closeAnswer()">&times;</span>
+        <h2 id="ansTitle"></h2>
+        <div id="ansBody"></div>
+      </div>
+    </div>
+
+    <div class="card-grid" id="cardGrid">
+    </div>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
